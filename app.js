@@ -1,5 +1,5 @@
 // DIQQAT: Keyinchalik server olganingizda shu API manzilini o'zgartiramiz!
-const API_URL = "http://localhost:8080"; 
+const API_URL = "https://charter-enchilada-planner.ngrok-free.dev";
 
 let html5QrCode;
 let isScanningAllowed = true; 
