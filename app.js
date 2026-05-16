@@ -38,13 +38,19 @@ async function onScanSuccess(decodedText) {
     showResult("⏳ Tekshirilmoqda...", "Iltimos kuting...", "result-success");
 
     try {
-        let verifyRes = await fetch(`${API_URL}/api/verify?qr=${decodedText}`);
+        // Ngrok to'sig'ini chetlab o'tish uchun maxsus kalit (header) qo'shdik
+        let verifyRes = await fetch(`${API_URL}/api/verify?qr=${decodedText}`, {
+            headers: { "ngrok-skip-browser-warning": "true" }
+        });
         let verifyData = await verifyRes.json();
         
         if (!verifyData.success) {
             showResult("❌ RUXSAT YO'Q", verifyData.message, "result-error");
         } else {
-            let confirmRes = await fetch(`${API_URL}/api/confirm?qr=${decodedText}`, { method: 'POST' });
+            let confirmRes = await fetch(`${API_URL}/api/confirm?qr=${decodedText}`, { 
+                method: 'POST',
+                headers: { "ngrok-skip-browser-warning": "true" }
+            });
             let confirmData = await confirmRes.json();
             
             if (confirmData.success) {
@@ -55,7 +61,7 @@ async function onScanSuccess(decodedText) {
             }
         }
     } catch (e) {
-        showResult("⚠️ ALOQA YO'Q", "Bot serveri o'chiq yoki internet yo'q!", "result-error");
+        showResult("⚠️ ALOQA YO'Q", "Bot serveri o'chiq yoki ulanish bloklandi!", "result-error");
     }
     
     nextBtn.classList.remove('hidden');
