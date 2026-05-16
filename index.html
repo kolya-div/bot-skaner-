@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bilet Skaner - Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+
+    <div id="start-screen" class="screen active">
+        <h1>Konsert Skaneri</h1>
+        <p>Biletlarni tekshirish uchun kameraga ruxsat bering.</p>
+        <button id="start-btn" class="btn-primary">📷 Skanerni Boshlash</button>
+    </div>
+
+    <div id="scanner-screen" class="screen">
+        <div id="reader-container">
+            <div class="scan-laser"></div>
+            <div id="reader"></div> 
+        </div>
+        
+        <div id="result-box" class="result-box hidden">
+            <h2 id="result-status">...</h2>
+            <p id="result-details"></p>
+        </div>
+
+        <button id="next-btn" class="btn-success hidden">➡️ Keyingi bilet</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
